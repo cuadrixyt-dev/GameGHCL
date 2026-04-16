@@ -4,21 +4,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
-
 public class GameManager : MonoBehaviour
 {
-     
-
-    public TextMeshProUGUI scoreText; // assign in the inspector
-    
-
-    [Header("Note & lane settings")]
-    public GameObject notePrefab;            // prefab that has Note.cs + SpriteRenderer
-    public Sprite[] noteSprites = new Sprite[2]; // two sprites: lane 0 and lane 1
-    public Vector2[] lanePositions = new Vector2[2]; // world positions (x,y) where notes spawn
-
-    [Header("Timing & movement")]
-    public float spawnInterval = 0.7f;      // seconds between spawns
     public float noteSpeed = 4f;            // downward speed (units/sec)
 
     [Header("Hit settings")]
@@ -30,6 +17,36 @@ public class GameManager : MonoBehaviour
 
     [Header("UI / scoring (simple)")]
     public int score = 0;
+
+
+
+
+
+    class RandomNote{
+        int robert;
+        static int[] johnny;
+        RandomNote(int robert){
+                this.robert = robert;  
+        }
+        public int getRobert () {
+    return this.robert;
+    }
+    public void setRobert( int robert) {
+    this.robert = robert;
+    }
+
+        public static int[] RandomList(int robert){
+            int al;
+            for (int i=0;i>robert;i++){
+             al = UnityEngine.Random.Range(0, 1);
+                johnny[i]=al;
+            }
+            return johnny;
+        }
+    }
+
+
+
 
     float spawnTimer = 0f;
     List<Note> activeNotes = new List<Note>();
@@ -47,7 +64,7 @@ public class GameManager : MonoBehaviour
         if (lanePositions.Length < 2)
         {
             UpdateScoreText();
-            lanePositions = new Vector2[2] { new Vector2(-2f, 6f), new Vector2(2f, 6f) };
+            lanePositions = new Vector2[] { new Vector2(-2f, 6f), new Vector2(2f, 6f) };
         }
     }
 
@@ -61,8 +78,10 @@ public class GameManager : MonoBehaviour
             SpawnRandomNote();
         }
 
+        //Randomnote.Randomlist()
+
         // input handling: check both lanes when key pressed
-        for (int lane = 0; lane < 2; lane++)
+        for (int lane = 0; lane < 1; lane++)
         {
             if (Input.GetKeyDown(laneKeys[lane]))
             {
@@ -75,21 +94,24 @@ public class GameManager : MonoBehaviour
     }
 
     void SpawnRandomNote()
-    {
-        int lane = Random.Range(0, 2);
-        Vector2 spawnPos = lanePositions[lane];
+{
+    
 
-        GameObject go = Instantiate(notePrefab, spawnPos, Quaternion.identity);
-        Note note = go.GetComponent<Note>();
-        note.Initialize(lane, noteSpeed, hitY);
 
-        // give the sprite for that lane
-        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
-        if (sr != null && noteSprites != null && noteSprites.Length > lane)
-            sr.sprite = noteSprites[lane];
 
-        activeNotes.Add(note);
-    }
+    Vector2 spawnPos = lanePositions[lane];
+
+    GameObject go = Instantiate(notePrefab, spawnPos, Quaternion.identity);
+    Note note = go.GetComponent<Note>();
+    note.Initialize(lane, noteSpeed, hitY);
+
+    SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
+    if (sr != null && noteSprites != null && noteSprites.Length > lane)
+        sr.sprite = noteSprites[lane];
+
+    activeNotes.Add(note);
+}
+
 
     void TryHit(int lane)
     {

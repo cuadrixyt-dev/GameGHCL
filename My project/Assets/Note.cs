@@ -2,32 +2,34 @@
 // Attach to the note prefab. The prefab should have a SpriteRenderer and a small Collider2D
 using UnityEngine;
 
+
 public class Note : MonoBehaviour
 {
     [HideInInspector]
     public int lane = 0;
+
     [Header("Note speed settings")]
     public float speed = 0f;
 
     float hitY = -3.5f;
 
-    bool alive = true;
-    
+    bool shouldMove = false;
+
     // call this right after instantiating
     public void Initialize(int laneIndex, float moveSpeed, float hitYPos)
     {
         lane = laneIndex;
         speed = moveSpeed;
         hitY = hitYPos;
+        shouldMove = true;   // Only clones move
     }
 
     void Update()
     {
-        if (!alive) return;
-        // move down along y axis
+        if (!shouldMove) return;
+
         transform.position += Vector3.down * speed * Time.deltaTime;
 
-        // if below screen (far past hitY), consider it missed and destroy
         if (transform.position.y < hitY - 3f)
         {
             Destroy(gameObject);
@@ -36,9 +38,6 @@ public class Note : MonoBehaviour
 
     public void Hit()
     {
-        if (!alive) return;
-        alive = false;
-        // placeholder for hit effect: could play particle, sound, animation
         Destroy(gameObject);
     }
 }
